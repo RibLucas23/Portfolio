@@ -8,8 +8,12 @@ import { LinkArrow } from '@/components/Icons';
 import HireMe from '@/components/HireMe';
 import lightBulb from '../../public//images/svgs/miscellaneous_icons_1.svg';
 import TransitionEffect from '@/components/TransitionEffect';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Home() {
+	const { lang, t } = useLanguage();
+	const cvHref = lang === 'es' ? '/Lucas-Ribeiro-CV-ES.pdf' : '/Lucas-Ribeiro-CV.pdf';
+	const cvFilename = lang === 'es' ? 'Lucas-Ribeiro-CV-ES.pdf' : 'Lucas-Ribeiro-CV.pdf';
 	return (
 		<>
 			<Head>
@@ -36,32 +40,36 @@ export default function Home() {
 						</div>
 						<div className='w-1/2 flex flex-col items-center self-center lg:w-full lg:text-center'>
 							<AnimatedText
-								text='Transforming Ideas into Reality Through Code and Design.'
+								text={t({
+									en: 'Transforming Ideas into Reality Through Code and Design.',
+									es: 'Transformando Ideas en Realidad a Través de Código y Diseño.',
+								})}
 								classname='!text-6xl !text-left xl:!text-5xl lg:!text-center lg:!text-6xl md:!text-5xl sm:!text-3xl'
 							/>
 							<p className='my-4 text-base font-medium md:text-sm sm:text-xs'>
-								As a skilled full-stack developer, I am dedicated to
-								turning ideas into innovative web applications. Explore
-								my latest projects and articles, showcasing my expertise
-								in React.js and web development.
+								{t({
+									en: 'As a full-stack developer, I am dedicated to turning ideas into scalable, user-centric web applications. Explore my latest projects, showcasing my expertise in SvelteKit, Next.js, React, NestJS, and modern web development.',
+									es: 'Como desarrollador full-stack, me dedico a convertir ideas en aplicaciones web escalables y centradas en el usuario. Explorá mis últimos proyectos desarrollados con SvelteKit, Next.js, React, NestJS y tecnologías web modernas.',
+								})}
 							</p>
 
 							<div className='flex items-center self-start mt-2 lg:self-center'>
-								<Link
-									href='/Lucas Ribeiro da silva IT.pdf'
-									target={'_blank'}
+								<a
+									href={cvHref}
+									target='_blank'
+									rel='noopener noreferrer'
 									className='flex items-center bg-dark text-light p-2.5 px-6 rounded-lg text-lg font-semibold hover:bg-light hover:text-dark border-2 border-solid  border-transparent hover:border-dark
 									dark:text-dark dark:bg-light  hover:dark:bg-dark hover:dark:text-light hover:dark:border-light md:p-2 md:px-4 md:text-base '
-									download={true}
+									download={cvFilename}
 								>
-									Resume <LinkArrow className={'w-6 ml-1'} />
-								</Link>
+									{t({ en: 'Resume', es: 'CV' })} <LinkArrow className={'w-6 ml-1'} />
+								</a>
 								<Link
 									href='mailto:rds.lucas23@gmail.com'
 									target={'_blank'}
 									className='ml-4 text-lg font-medium capitalize text-dark underline dark:text-light md:text-base '
 								>
-									Contact
+									{t({ en: 'Contact', es: 'Contacto' })}
 								</Link>
 							</div>
 						</div>
