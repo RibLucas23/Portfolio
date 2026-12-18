@@ -1,57 +1,181 @@
 import { motion } from 'framer-motion';
 import React from 'react';
+import { FaDatabase, FaTheaterMasks } from 'react-icons/fa';
+import {
+	SiBun,
+	SiCss,
+	SiCypress,
+	SiDaisyui,
+	SiDocker,
+	SiExpress,
+	SiFirebase,
+	SiGit,
+	SiGithub,
+	SiGithubactions,
+	SiHtml5,
+	SiJavascript,
+	SiJest,
+	SiMongodb,
+	SiMui,
+	SiNestjs,
+	SiNextdotjs,
+	SiNodedotjs,
+	SiPnpm,
+	SiPostgresql,
+	SiPrettier,
+	SiPwa,
+	SiReact,
+	SiSupabase,
+	SiSvelte,
+	SiTailwindcss,
+	SiTypescript,
+	SiVercel,
+	SiVite,
+	SiVitest,
+} from 'react-icons/si';
+import { useLanguage } from '@/context/LanguageContext';
 
-const Skill = ({ name, x, y }) => {
+const SKILL_CATEGORIES = [
+	{
+		title: { en: 'Frontend', es: 'Frontend' },
+		subtitle: {
+			en: 'UI Architecture, PWAs & Client Apps',
+			es: 'Arquitectura UI, PWAs y Apps Cliente',
+		},
+		skills: [
+			{ name: 'Svelte 5', icon: SiSvelte },
+			{ name: 'SvelteKit', icon: SiSvelte },
+			{ name: 'Next.js', icon: SiNextdotjs },
+			{ name: 'React', icon: SiReact },
+			{ name: 'TypeScript', icon: SiTypescript },
+			{ name: 'JavaScript', icon: SiJavascript },
+			{ name: 'Tailwind CSS', icon: SiTailwindcss },
+			{ name: 'DaisyUI', icon: SiDaisyui },
+			{ name: 'PWA', icon: SiPwa },
+			{ name: 'HTML5', icon: SiHtml5 },
+			{ name: 'CSS3', icon: SiCss },
+			{ name: 'Material UI', icon: SiMui },
+			{ name: 'Vite', icon: SiVite },
+		],
+	},
+	{
+		title: { en: 'Backend & Databases', es: 'Backend y Bases de Datos' },
+		subtitle: {
+			en: 'APIs, Auth, Offline & Cloud Persistence',
+			es: 'APIs, Autenticación y Persistencia',
+		},
+		skills: [
+			{ name: 'NestJS', icon: SiNestjs },
+			{ name: 'Node.js', icon: SiNodedotjs },
+			{ name: 'Bun', icon: SiBun },
+			{ name: 'Express', icon: SiExpress },
+			{ name: 'Supabase', icon: SiSupabase },
+			{ name: 'PostgreSQL', icon: SiPostgresql },
+			{ name: 'MongoDB', icon: SiMongodb },
+			{ name: 'IndexedDB', icon: FaDatabase },
+			{ name: 'Firebase', icon: SiFirebase },
+		],
+	},
+	{
+		title: { en: 'Testing & DevOps', es: 'Testing y DevOps' },
+		subtitle: {
+			en: 'Quality Assurance, Containers & CI/CD',
+			es: 'Calidad, Contenedores y CI/CD',
+		},
+		skills: [
+			{ name: 'Playwright', icon: FaTheaterMasks },
+			{ name: 'Vitest', icon: SiVitest },
+			{ name: 'Jest', icon: SiJest },
+			{ name: 'Cypress', icon: SiCypress },
+			{ name: 'Docker', icon: SiDocker },
+			{ name: 'GitHub Actions', icon: SiGithubactions },
+		],
+	},
+	{
+		title: { en: 'Tools & Workflow', es: 'Herramientas y Flujo' },
+		subtitle: {
+			en: 'Version Control, Formatting & Deployment',
+			es: 'Control de Versiones, Formato y Deploy',
+		},
+		skills: [
+			{ name: 'Git', icon: SiGit },
+			{ name: 'GitHub', icon: SiGithub },
+			{ name: 'pnpm', icon: SiPnpm },
+			{ name: 'Prettier', icon: SiPrettier },
+			{ name: 'Vercel', icon: SiVercel },
+		],
+	},
+];
+
+const containerVariants = {
+	hidden: { y: 16 },
+	visible: {
+		y: 0,
+		transition: {
+			duration: 0.35,
+			staggerChildren: 0.03,
+		},
+	},
+};
+
+const itemVariants = {
+	hidden: { y: 8 },
+	visible: { y: 0 },
+};
+
+const SkillCategoryCard = ({ title, subtitle, skills, t }) => {
 	return (
-		<motion.div
-			className='flex items-center justify-center rounded-full font-semibold bg-dark text-light py-3 px-6 shadow-dark cursor-pointer absolute dark:bg-light dark:shadow-light dark:text-black lg:py-2 lg:px-4 md:text-sm md:py-1.5 md:px-3 xs:bg-transparent xs:dark:bg-transparent xs:text-dark xs:dark:text-light xs:font-bold '
-			whileHover={{ scale: 1.05 }}
-			initial={{ x: 0, y: 0 }}
-			whileInView={{ x: x, y: y, transition: { duration: 1.5 } }}
-			viewport={{ once: true }}
-		>
-			{name}
-		</motion.div>
+		<div className='relative flex flex-col justify-between rounded-2xl border border-solid border-dark bg-light p-8 dark:border-light dark:bg-dark md:p-6'>
+			<div className='absolute top-0 -right-2.5 -z-10 h-[102%] w-[101%] rounded-[1.5rem] bg-dark dark:bg-light' />
+
+			<motion.div
+				variants={containerVariants}
+				initial='hidden'
+				whileInView='visible'
+				viewport={{ once: true, amount: 0.2 }}
+			>
+				<div className='mb-6'>
+					<h3 className='text-2xl font-bold text-primary dark:text-primaryDark sm:text-xl'>
+						{t(title)}
+					</h3>
+					<p className='mt-1 text-sm font-medium text-dark/70 dark:text-light/70'>
+						{t(subtitle)}
+					</p>
+				</div>
+
+				<ul className='flex flex-wrap gap-3'>
+					{skills.map(({ name, icon: Icon }) => (
+						<motion.li
+							key={name}
+							variants={itemVariants}
+							whileHover={{ y: -2 }}
+							className='flex items-center gap-2 rounded-xl border border-dark/20 bg-dark/5 px-3.5 py-2 text-sm font-semibold text-dark transition-colors hover:border-dark dark:border-light/20 dark:bg-light/10 dark:text-light dark:hover:border-light'
+						>
+							<Icon className='h-4 w-4 shrink-0 text-primary dark:text-primaryDark' />
+							<span>{name}</span>
+						</motion.li>
+					))}
+				</ul>
+			</motion.div>
+		</div>
 	);
 };
 
 const Skills = () => {
+	const { t } = useLanguage();
+
 	return (
-		<>
-			<h2 className='font-bold text-8xl mt-64 w-full text-center md:text-6xl md:mt-32'>Skills</h2>
-			<div className='w-full h-screen relative flex items-center  justify-center rounded-full bg-circularLight  dark:bg-circularDark
-			lg:h-[80vh] sm:h-[60vh] xs:h-[50vh]
-			lg:bg-circularLightLg lg:dark:bg-circularDarkLg
-			md:bg-circularLightMd md:dark:bg-circularDarkMd
-			sm:bg-circularLightSm sm:dark:bg-circularDarkSm
-			'>
-				<motion.div
-					className='flex items-center justify-center rounded-full font-semibold bg-dark text-light p-8 shadow-dark cursor-pointer dark:bg-light dark:shadow-light dark:text-black lg:p-6 md:p-4 xs:text-xs xs:p-2 '
-					whileHover={{ scale: 1.05 }}
-				>
-					Web
-				</motion.div>
+		<section className='mt-48 w-full md:mt-32'>
+			<h2 className='mb-16 w-full text-center text-8xl font-bold md:mb-12 md:text-6xl xs:text-4xl'>
+				{t({ en: 'Skills', es: 'Habilidades' })}
+			</h2>
 
-				<Skill name='CSS' x='-5vw' y='-10vw' />
-				<Skill name='HTML' x='20vw' y='2vw' />
-				<Skill name='JavaScript' x='20vw' y='10vw' />
-				<Skill name='ReactJS' x='0vw' y='12vw' />
-				<Skill name='NextJS' x='-20vw' y='-15vw' />
-				<Skill name='Web Design' x='15vw' y='-12vw' />
-				<Skill name='FireBase' x='32vw' y='-5vw' />
-				<Skill name='MongoDB' x='0vw' y='-20vw' />
-				<Skill name='Tailind CSS' x='-25vw' y='18vw' />
-				<Skill name='Bootstrap' x='18vw' y='-18vw' />
-				<Skill name='Material UI' x='-30vw' y='-2vw' />
-				<Skill name='Git' x='-25vw' y='5vw' />
-				<Skill name='MERN' x='-20vw' y='-5vw' />
-				<Skill name='Express' x='20vw' y='-5vw' />
-				<Skill name='Node' x='13vw' y='15vw' />
-				<Skill name='Context' x='-12vw' y='15vw' />
-
-
+			<div className='grid grid-cols-2 gap-10 md:grid-cols-1 md:gap-8'>
+				{SKILL_CATEGORIES.map((category) => (
+					<SkillCategoryCard key={category.title.en} {...category} t={t} />
+				))}
 			</div>
-		</>
+		</section>
 	);
 };
 
